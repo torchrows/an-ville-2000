@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Universal binary on Mac (Apple Silicon + Intel). Must be set before JUCE is pulled in.
 if(APPLE)
-  set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "" FORCE)
+  set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "" FORCE)
   if(NOT CMAKE_OSX_ARCHITECTURES)
     set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "" FORCE)
   endif()
@@ -64,5 +64,4 @@ target_link_libraries(AnVille2000
   PRIVATE juce::juce_audio_utils juce::juce_audio_processors juce::juce_gui_extra
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)
 
-# Offline tool that writes the MIDI pack (not needed for the plugin)
-add_executable(anville_bankexport tools/bankexport.cpp Source/core/Styles.cpp Source/core/MidiGen.cpp)
+# The MIDI pack tool (tools/bankexport.cpp) is built separately; it is not part of the plugin.
