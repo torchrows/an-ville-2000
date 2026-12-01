@@ -1,0 +1,50 @@
+name: Build An(Ville) 2000
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            name: mac
+          - os: windows-latest
+            name: windows
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel 4
+
+      - name: Package (Mac)
+        if: matrix.name == 'mac'
+        run: |
+          mkdir -p out
+          cp -R "build/AnVille2000_artefacts/Release/VST3/AnVille 2000.vst3" out/
+          cp -R "build/AnVille2000_artefacts/Release/AU/AnVille 2000.component" out/
+          codesign --force --deep -s - "out/AnVille 2000.vst3"
+          codesign --force --deep -s - "out/AnVille 2000.component"
+          cp INSTALL-MAC.txt out/
+          cd out && zip -r -y ../AnVille2000-Mac.zip .
+
+      - name: Package (Windows)
+        if: matrix.name == 'windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item -Recurse "build/AnVille2000_artefacts/Release/VST3/AnVille 2000.vst3" out/
+          Copy-Item INSTALL-WINDOWS.txt out/
+          Compress-Archive -Path out/* -DestinationPath AnVille2000-Windows.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AnVille2000-${{ matrix.name }}
+          path: AnVille2000-*.zip
