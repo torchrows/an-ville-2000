@@ -1,0 +1,6 @@
+An(Ville) 2000 - Windows install
+
+1. Quit FL Studio.
+2. Copy the "AnVille 2000.vst3" folder to:  C:\Program Files\Common Files\VST3\
+3. Open FL Studio > Options > Manage plugins > Find more plugins (or Start scan).
+4. Add it to a mixer insert: it shows up as "An(Ville) 2000" (by AnVille) under effects.
