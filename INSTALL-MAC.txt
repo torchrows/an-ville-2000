@@ -1,0 +1,10 @@
+An(Ville) 2000 - Mac install
+
+1. Quit FL Studio.
+2. Copy "AnVille 2000.vst3" to:      /Library/Audio/Plug-Ins/VST3/
+   Copy "AnVille 2000.component" to: /Library/Audio/Plug-Ins/Components/
+   (In Finder press Cmd+Shift+G and paste the folder path.)
+3. The plugin is not notarized by Apple, so macOS may block it. Open Terminal and run:
+   sudo xattr -rd com.apple.quarantine "/Library/Audio/Plug-Ins/VST3/AnVille 2000.vst3" "/Library/Audio/Plug-Ins/Components/AnVille 2000.component"
+4. Open FL Studio > Options > Manage plugins > Find more plugins (or Start scan).
+5. Add it to a mixer insert: it shows up as "An(Ville) 2000" (by AnVille) under effects.
